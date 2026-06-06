@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Manager</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ホーム -->
+<section id="home" class="page active">
+
+    <h1>現在残高</h1>
+
+    <div id="currentBalance"
+         class="main-balance">
+         ¥0
+    </div>
+
+    <div class="home-grid">
+
+        <div class="card">
+            <h3>父食費残高</h3>
+            <p id="fatherFoodHome">¥0</p>
+        </div>
+
+        <div class="card">
+            <h3>自由に使えるお金</h3>
+            <p id="freeMoneyHome">¥0</p>
+        </div>
+
+        <div class="card">
+            <h3>未払い固定費</h3>
+            <p id="unpaidBillsHome">¥0</p>
+        </div>
+
+        <div class="card">
+            <h3>固定費支払い後残高</h3>
+            <p id="afterBillsHome">¥0</p>
+        </div>
+
+        <div class="card">
+            <h3>直近の支払い予定</h3>
+            <ul id="upcomingBills"></ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 収入 -->
+<section id="income" class="page">
+    <h2>収入</h2>
+
+    <input id="incomeTitle" type="text" placeholder="内容">
+    <input id="incomeAmount" type="number" placeholder="金額">
+
+    <button id="addIncomeBtn">追加</button>
+
+    <div id="incomeList"></div>
+</section>
+
+<!-- 支出 -->
+<section id="expense" class="page">
+    <h2>支出</h2>
+
+    <input id="expenseTitle" type="text" placeholder="内容">
+
+    <input id="expenseAmount" type="number" placeholder="金額">
+
+    <select id="expenseCategory">
+        <option>食費</option>
+        <option>コンビニ</option>
+        <option>外食</option>
+        <option>ガソリン</option>
+        <option>趣味</option>
+        <option>日用品</option>
+        <option>その他</option>
+    </select>
+
+    <textarea id="expenseMemo" placeholder="メモ"></textarea>
+
+    <button id="addExpenseBtn">追加</button>
+
+    <div id="expenseList"></div>
+</section>
+
+<!-- 父食費 -->
+<section id="fatherFood" class="page">
+    <h2>父食費</h2>
+
+    <div class="card">
+        <h3>残高</h3>
+        <p id="fatherFoodBalance">¥0</p>
+    </div>
+
+    <input id="fatherFoodTitle" type="text" placeholder="内容">
+
+    <input id="fatherFoodAmount" type="number" placeholder="金額">
+
+    <button id="fatherFoodIncomeBtn">入金</button>
+
+    <button id="fatherFoodExpenseBtn">使用</button>
+
+    <div id="fatherFoodHistory"></div>
+</section>
+
+<!-- 固定費 -->
+<section id="fixed" class="page">
+    <h2>固定費</h2>
+
+    <input id="fixedName" type="text" placeholder="項目名">
+
+    <input id="fixedAmount" type="number" placeholder="金額">
+
+    <input id="fixedDay" type="number" placeholder="支払日（1～31）">
+
+    <button id="addFixedBtn">追加</button>
+
+    <div class="card">
+        <h3>未払い固定費合計</h3>
+        <p id="fixedTotal">¥0</p>
+    </div>
+
+    <div id="fixedList"></div>
+</section>
+
+<!-- 分析 -->
+<section id="analytics" class="page">
+    <h2>分析</h2>
+    <p id="chartMessage">
+        支出データがありません
+    </p>
+    <canvas id="categoryChart"></canvas>
+</section>
+
+<!-- 設定 -->
+<section id="settings" class="page">
+    <h2>設定</h2>
+
+    <input type="number" placeholder="貯金目標">
+
+    <button>バックアップ</button>
+    <button>復元</button>
+</section>
+
+<!-- 下部タブ -->
+<nav class="bottom-nav">
+    <button>🏠</button>
+    <button>💰</button>
+    <button>💸</button>
+    <button>🍚</button>
+    <button>📅</button>
+    <button>📊</button>
+    <button>⚙️</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
